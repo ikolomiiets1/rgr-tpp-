@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Неавторизований доступ - 401</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Система управління потягами</h1>
+        </header>
+
+        <main>
+            <div class="error-section">
+                <div class="error-code">401</div>
+                <h2>Неавторизований доступ</h2>
+                <p>Для доступу до цієї сторінки необхідно увійти в систему</p>
+                <div class="error-actions">
+                    <a th:href="@{/login}" class="btn btn-primary">Увійти</a>
+                    <a th:href="@{/}" class="btn btn-secondary">На головну</a>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

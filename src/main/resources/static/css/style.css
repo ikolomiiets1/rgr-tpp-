@@ -1,0 +1,259 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: "Segoe UI", sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    min-height: 100vh;
+}
+
+.container{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background: white;
+    min-height: 100vh;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+header{
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+header h1{
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+main{
+    padding: 20px 0;
+}
+
+.login-section{
+    background: #f8f9fa;
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.login-form{
+    margin-bottom: 20px;
+}
+
+.login-form label{
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+.form-group input{
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.form-group input:focus{
+    outline: none;
+    border-radius: #2a5298;
+}
+
+.btn{
+    display: inline-block;
+    padding: 12px 24px;
+    text-decoration: none;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    text-align: center;
+}
+
+.btn-primary{
+    background: #2a5298;
+    color: white;
+}
+
+.btn-secondary{
+    background: #6c757d;
+    color: white;
+}
+
+.btn-edit{
+    background: #28a745;
+    color: white;
+    padding: 8px 16px;
+    font-size: 0.9em;
+    line-height: 1.5;
+    min-width: 100px;
+}
+
+.btn-delete{
+    background: #dc3545;
+    color: white;
+    padding: 8px 16px;
+    font-size: 0.9em;
+    line-height: 1.5;
+    min-width: 100px;
+}
+
+.form-group{
+    margin-bottom: 20px;
+}
+
+.welcome-section{
+    text-align: center;
+    padding: 60px 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    margin-top: 40px;
+}
+
+.welcome-section h2{
+    color: #2a5298;
+    margin-bottom: 20px;
+}
+
+.welcome-section p{
+    font-size: 1.1em;
+    margin-bottom: 30px;
+    color: #555;
+}
+
+.user-info{
+    margin-top: 15px;
+    font-size: 0.9em;
+}
+
+.user-info span{
+    margin-right: 15px;
+}
+
+.page-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.page-header h2{
+    margin: 0;
+}
+
+.trains-table{
+    width: 100%;
+    border-collapse: collapse;
+    margn-top:20px;
+    background: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.trains-table th,
+.trains-table td{
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.trains-table th{
+    background: #2a5298;
+    color: white;
+    font-weight: bold;
+}
+
+.trains-table tr:hover{
+    background: #f5f5f5;
+}
+
+.actions{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.actions form{
+    margin: 0;
+    display: inline-block;
+}
+
+.actions form button{
+    display: inline-block;
+    margin: 0;
+    vertical-align: middle;
+}
+
+.train-form{
+    background: #f8f9fa;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-actions{
+    display: flex;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.form-actions .btn{
+    flex: 1;
+}
+
+.empty-message{
+    text-align: center;
+    padding: 40px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.error-section{
+    text-align: center;
+    padding: 80px 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    margin-top: 40px;
+}
+
+.error-code{
+    font-size: 8em;
+    font-weight: bold;
+    color: #2a5298;
+    line-height: 1;
+    margin-bottom: 20px;
+}
+
+.error-section h2{
+    color: #2a5298;
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+.error-section p{
+    font-size: 1.2em;
+    color: #555;
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.error-actions{
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}

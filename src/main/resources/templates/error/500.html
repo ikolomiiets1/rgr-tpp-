@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Внутрішня помилка сервера - 500</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Система управління потягами</h1>
+    </header>
+
+    <main>
+        <div class="error-section">
+            <div class="error-code">500</div>
+            <h2>Внутрішня помилка сервера</h2>
+            <p>Вибачте, сталася внутрішня помилка сервера. Спробуйте пізніше або зверніться до адміністратора</p>
+            <div class="error-actions">
+                <a th:href="@{/}" class="btn btn-primary">На головну</a>
+                <a th:href="@{/trains}" sec:authorize="isAuthenticated()" class="btn btn-secondary">До списку потягів</a>
+            </div>
+        </div>
+    </main>
+</div>
+</div>
+</body>
+</html>

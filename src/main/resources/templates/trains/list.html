@@ -1,0 +1,75 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Список потягів</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Список управління потягами</h1>
+            <div class="user-info" sec:authorize="isAuthenticated()">
+                <span>Користувач:
+                    <span sec:authentication="name"></span>
+                </span>
+                <form th:action="@{/logout}" method="post" style="display: inline">
+                    <button type="submit" class="btn btn-secondary">
+                        Вийти
+                    </button>
+                </form>
+            </div>
+        </header>
+
+        <main>
+            <div class="page-header">
+                <h2>Список потягів</h2>
+                <div sec:authorize="hasRole('ADMIN')">
+                    <a th:href="@{/trains/add}" class="btn btn-primary">Додати потяг</a>
+                </div>
+            </div>
+
+            <div th:if="${trains !=null and !trains.isEmpty()}">
+                <table class="trains-table">
+                    <thead>
+                        <tr>
+                            <th>Номер потяга</th>
+                            <th>Станція відправлення</th>
+                            <th>Станція прибуття</th>
+                            <th>Час відправлення</th>
+                            <th>Час прибуття</th>
+                            <th>Всього місць</th>
+                            <th>Доступно місць</th>
+                            <th sec:authorize="hasRole('ADMIN')">Дії</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="train : ${trains}">
+                            <td th:text="${train.trainNumber}"></td>
+                            <td th:text="${train.departureStation}"></td>
+                            <td th:text="${train.arrivalStation}"></td>
+                            <td th:text="${#temporals.format(train.departureTime, 'dd.MM.yyyy HH:mm')}"></td>
+                            <td th:text="${#temporals.format(train.arrivalTime, 'dd.MM.yyyy HH:mm')}"></td>
+                            <td th:text="${train.totalSeats}"></td>
+                            <td th:text="${train.availableSeats}"></td>
+                            <td sec:authorize="hasRole('ADMIN')" class="actions">
+                                <a th:href="@{/trains/edit/{id}(id=${train.id})}" class="btn btn-edit">Редагувати</a>
+                                <form th:action="@{/trains/delete/{id}(id=${train.id})}" method="post" style="display: inline;">
+                                    <button type="submit" class="btn btn-delete" onclick="return confirm('Ви впевнені, що хочете видалити інформацію про цей потяг?')">Видалити</button>
+                                </form>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+            <div th:if="${trains == null or trains.isEmpty()}" class="empty-message">
+                <p>Потяги не знайдені!</p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

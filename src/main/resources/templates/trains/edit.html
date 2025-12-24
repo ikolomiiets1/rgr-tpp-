@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редагувати потяг</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Система управління потягами</h1>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <h2>Редагувати потяг</h2>
+            <a th:href="@{/trains}" class="btn btn-secondary">Назад до списку</a>
+        </div>
+
+        <form th:action="@{/trains/edit/{id}(id=${train.id})}" th:object="${train}" method="post" class="train-form">
+            <input type="hidden" th:field="*{id}">
+
+            <div class="form-group">
+                <label for="trainNumber">Номер потяга:</label>
+                <input type="text" id="trainNumber" th:field="*{trainNumber}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="departureStation">Станція відправлення:</label>
+                <input type="text" id="departureStation" th:field="*{departureStation}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="arrivalStation">Станція прибуття:</label>
+                <input type="text" id="arrivalStation" th:field="*{arrivalStation}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="departureTime">Час відправлення:</label>
+                <input type="datetime-local" id="departureTime" name="departureTime"
+                    th:value="${train.departureTime !=null ? #temporals.format(train.departureTime, 'yyyy-MM-dd') + 'T' + #temporals.format(train.departureTime, 'HH:mm') : ''}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="arrivalTime">Час прибуття:</label>
+                <input type="datetime-local" id="arrivalTime" name="arrivalTime"
+                       th:value="${train.arrivalTime !=null ? #temporals.format(train.arrivalTime, 'yyyy-MM-dd') + 'T' + #temporals.format(train.arrivalTime, 'HH:mm') : ''}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="totalSeats">Всього місць:</label>
+                <input type="number" id="totalSeats" th:field="*{totalSeats}" min="1" required>
+            </div>
+
+            <div class="form-group">
+                <label for="availableSeats">Доступно місць:</label>
+                <input type="number" id="availableSeats" th:field="*{availableSeats}" min="0" required>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Зберегти</button>
+                <a th:href="@{/trains}" class="btn btn-secondary">Скасувати</a>
+            </div>
+        </form>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Сторінку не знайдено - 404</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Система управління потягами</h1>
+    </header>
+
+    <main>
+        <div class="error-section">
+            <div class="error-code">404</div>
+            <h2>Сторінку не знайдено</h2>
+            <p>Вибачте, але сторінка, яку ви шукаєте, не існує або була переміщена</p>
+            <div class="error-actions">
+                <a th:href="@{/}" class="btn btn-primary">На головну</a>
+                <a th:href="@{/login}" sec:authorize="!isAuthenticated()" class="btn btn-secondary">Увійти</a>
+                <a th:href="@{/trains}" sec:authorize="isAuthenticated()" class="btn btn-secondary">До списку потягів</a>
+
+            </div>
+        </div>
+    </main>
+</div>
+</div>
+</body>
+</html>

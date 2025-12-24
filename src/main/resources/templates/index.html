@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Система управління потягами</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Система управління потягами</h1>
+        </header>
+
+        <main>
+            <div class="welcome-section">
+                <h2>Ласкаво просимо!</h2>
+                <p>Це система управління потягами. Для роботи з системою небхідно увійти</p>
+                <div sec:authorize="!isAuthenticated()">
+                    <a th:href="@{/login}" class="btn btn-primary">Увійти</a>
+                </div>
+
+                <div sec:authorize="isAuthenticated()">
+                    <a th:href="@{/trains}" class="btn btn-primary">Перейти до списку потягів</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>
